@@ -1,0 +1,19 @@
+# Environment & Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Simulation & Generated Outputs
+sumo/outputs/
+report_outputs/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
