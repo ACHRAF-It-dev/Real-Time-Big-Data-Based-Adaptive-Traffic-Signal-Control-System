@@ -9,9 +9,9 @@
     <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
   </tlLogic>
   <tlLogic id="cluster_10760116872_9583788725_9583788742_9583788747_#2more" type="static" programID="plan_low" offset="0">
-    <phase duration="24" state="rrrrGGGggrrrrrGGGgg" />
+    <phase duration="33" state="rrrrGGGggrrrrrGGGgg" />
     <phase duration="4" state="rrrryyyyyrrrrryyyyy" />
-    <phase duration="19" state="GGrrrrrrrGGGrrrrrrr" />
+    <phase duration="25" state="GGrrrrrrrGGGrrrrrrr" />
     <phase duration="4" state="yyrrrrrrryyyrrrrrrr" />
     <phase duration="5" state="rrGGrrrrrrrrGGrrrrr" />
     <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
@@ -61,12 +61,12 @@
     <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
   </tlLogic>
   <tlLogic id="K2" type="static" programID="plan_low" offset="0">
-    <phase duration="16" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
+    <phase duration="22" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
     <phase duration="4" state="rrrrrrryyyrrrrrrrrrrryyyyyyr" />
     <phase duration="5" state="rrrrrrrrrrGGGGrrrrrrrrrrrrrG" />
     <phase duration="4" state="rrrrrrrrrryyyyrrrrrrrrrrrrry" />
     <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
-    <phase duration="15" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
+    <phase duration="24" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
     <phase duration="4" state="yyyyrrrrrrrrrryyyrrrrrrrrrrr" />
     <phase duration="5" state="rrrrGGGrrrrrrrrrrGGGGrrrrrrr" />
     <phase duration="4" state="rrrryyyrrrrrrrrrryyyyrrrrrrr" />
@@ -127,9 +127,9 @@
     <phase duration="4" state="yyyrrryyyrrr" />
   </tlLogic>
   <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_low" offset="0">
-    <phase duration="26" state="rrrGGgrrrGgg" />
+    <phase duration="35" state="rrrGGgrrrGgg" />
     <phase duration="4" state="rrryyyrrryyy" />
-    <phase duration="26" state="GggrrrGGgrrr" />
+    <phase duration="32" state="GggrrrGGgrrr" />
     <phase duration="4" state="yyyrrryyyrrr" />
   </tlLogic>
   <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_medium" offset="0">

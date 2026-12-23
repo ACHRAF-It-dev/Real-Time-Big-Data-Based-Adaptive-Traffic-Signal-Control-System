@@ -1,0 +1,28 @@
+# A level starts when ANY value reaches "enter" and ends when ALL values drop below "exit".
+# exit < enter is the hysteresis: the level does not flicker around one number.
+levels:
+  MEDIUM:
+    enter: {avg_queue_length: 5, avg_occupancy_pct: 12}
+    exit:  {avg_queue_length: 3.5, avg_occupancy_pct: 9}
+  HIGH:
+    enter: {avg_queue_length: 7, avg_occupancy_pct: 20}
+    exit:  {avg_queue_length: 5, avg_occupancy_pct: 15}
+
+average_windows: 8           # 8 x 10 s = about one signal cycle
+windows_to_go_up: 2          # windows in a row before a higher level is accepted
+windows_to_go_down: 3
+min_control_interval_sec: 45 # simulation seconds between two switches
+
+dominance_ratio: 1.3         # one road "wins" if its queue is 1.3x longer
+
+plans:
+  low: plan_low
+  medium_main: plan_medium
+  high_main: plan_high_main
+  high_side: plan_high_side
+  balanced: plan_fixed
+
+gating:                      # protects a full junction from its upstream neighbour
+  enabled: true
+  downstream_queue: 25
+  plan: plan_gating
