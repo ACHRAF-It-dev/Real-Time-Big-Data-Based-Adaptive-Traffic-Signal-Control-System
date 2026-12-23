@@ -1,0 +1,17 @@
+network_name: "Izmit_Corridor_OSM"
+intersections:
+  K1:   # Dogu Kisla
+    osm_tls_id: "cluster_10760116872_9583788725_9583788742_9583788747_#2more"
+    main_edges: ["83240265#1", "1420000377"]
+    side_edges: ["-206422811#4", "-83240268#2"]
+    downstream_neighbor: "K2"
+  K2:   # Eski Kandira
+    osm_tls_id: "K2"
+    main_edges: ["83240265#4", "1040933284#0"]
+    side_edges: ["1020916246", "1020916249#0"]
+    downstream_neighbor: "K3"
+  K3:   # Adnan Menderes
+    osm_tls_id: "cluster_1823532830_2161447845_2161447854_2371857691_#6more"
+    main_edges: ["1052227705#0", "206145890#6"]
+    side_edges: ["1154015687#8", "1347765106#0"]
+    downstream_neighbor: null
