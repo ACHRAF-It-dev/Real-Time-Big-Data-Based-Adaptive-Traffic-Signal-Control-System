@@ -104,6 +104,28 @@ services:
     networks:
       - traffic-net
 
+  grafana:
+    build:
+      context: ./infra/grafana
+    container_name: traffic-grafana
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: "${GRAFANA_USER:-admin}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:-admin}"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: "/etc/grafana/provisioning/dashboards/traffic_dashboard.json"
+      CLICKHOUSE_DB: "${CLICKHOUSE_DB:-traffic_db}"
+      CLICKHOUSE_USER: "${CLICKHOUSE_USER:-traffic_user}"
+      CLICKHOUSE_PASSWORD: "${CLICKHOUSE_PASSWORD:-traffic_pass}"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+    mem_limit: 512m
+    networks:
+      - traffic-net
+
 volumes:
   clickhouse-data:
 

@@ -1,0 +1,154 @@
+{
+  "uid": "adaptive-traffic-main",
+  "title": "Real-Time Adaptive Traffic Signal Control",
+  "tags": ["traffic", "kafka", "spark", "clickhouse"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "2s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Live Intersection Queue Status (K1 / K2 / K3)",
+      "gridPos": { "h": 6, "w": 10, "x": 0, "y": 0 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 6 },
+              { "color": "red", "value": 12 }
+            ]
+          }
+        }
+      },
+      "options": {
+        "reduceOptions": { "values": true, "calcs": ["lastNotNull"], "fields": "/^latest_queue$/" },
+        "colorMode": "background",
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 0,
+          "rawSql": "SELECT intersection_id, round(argMax(avg_queue_length, recorded_at), 1) AS latest_queue FROM traffic_db.window_metrics WHERE $__timeFilter(recorded_at) GROUP BY intersection_id ORDER BY intersection_id"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Active Signal Plan & Live Intersection Telemetry",
+      "gridPos": { "h": 6, "w": 14, "x": 10, "y": 0 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 0,
+          "rawSql": "SELECT intersection_id AS Intersection, argMax(active_plan, recorded_at) AS Active_Plan, round(argMax(avg_queue_length, recorded_at), 1) AS Queue_Veh, round(argMax(avg_waiting_time_sec, recorded_at), 1) AS Wait_Sec, round(argMax(avg_speed_mps, recorded_at), 1) AS Speed_mps, round(argMax(avg_occupancy_pct, recorded_at), 1) AS Occ_Pct, round(argMax(avg_co2_mg_per_s, recorded_at) / 1000.0, 2) AS CO2_g_s FROM traffic_db.window_metrics WHERE $__timeFilter(recorded_at) GROUP BY intersection_id ORDER BY intersection_id"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Queue Length per Intersection (Vehicles)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 1,
+          "rawSql": "SELECT recorded_at AS time, intersection_id AS metric, avg_queue_length AS value FROM traffic_db.window_metrics WHERE $__timeFilter(recorded_at) ORDER BY time ASC"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Average Waiting Time per Intersection (Seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 1,
+          "rawSql": "SELECT recorded_at AS time, intersection_id AS metric, avg_waiting_time_sec AS value FROM traffic_db.window_metrics WHERE $__timeFilter(recorded_at) ORDER BY time ASC"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Control Plan Changes Timeline (Recent Decisions)",
+      "gridPos": { "h": 8, "w": 14, "x": 0, "y": 14 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 0,
+          "rawSql": "SELECT recorded_at AS Time_UTC, intersection_id AS Intersection, round(sim_time_sec, 0) AS Sim_Sec, prev_plan AS From_Plan, target_plan AS To_Plan, congestion_level AS Level, consecutive_windows AS Streak, reason AS Reason FROM traffic_db.control_decisions WHERE $__timeFilter(recorded_at) ORDER BY recorded_at DESC LIMIT 50"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "End-to-End Control Latency (SUMO Emit -> Applied, ms)",
+      "gridPos": { "h": 8, "w": 10, "x": 14, "y": 14 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "fieldConfig": { "defaults": { "unit": "ms" } },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 1,
+          "rawSql": "SELECT recorded_at AS time, intersection_id AS metric, end_to_end_latency_ms AS value FROM traffic_db.control_acks WHERE $__timeFilter(recorded_at) ORDER BY time ASC"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Spark Batch Processing Rate (Raw Records / sec)",
+      "gridPos": { "h": 7, "w": 10, "x": 0, "y": 22 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "fieldConfig": { "defaults": { "unit": "ops" } },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 1,
+          "rawSql": "SELECT recorded_at AS time, 'records_per_sec' AS metric, records_per_sec AS value FROM traffic_db.system_throughput WHERE $__timeFilter(recorded_at) ORDER BY time ASC"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Experiment Benchmark: Fixed-Time vs. Adaptive (Averaged Across Seeds)",
+      "gridPos": { "h": 7, "w": 14, "x": 10, "y": 22 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-traffic" },
+      "targets": [
+        {
+          "refId": "A",
+          "editorType": "sql",
+          "format": 0,
+          "rawSql": "SELECT scenario_id AS Scenario, control_mode AS Mode, count() AS Runs, round(avg(avg_waiting_time_sec), 2) AS Wait_s, round(avg(avg_queue_length), 2) AS Queue, round(avg(avg_travel_time_sec), 2) AS Travel_s, round(avg(throughput_veh_per_hour), 1) AS Throughput_vph, round(avg(avg_speed_mps), 2) AS Speed_mps, round(avg(avg_stops_per_veh), 2) AS Stops, round(avg(total_co2_kg), 2) AS CO2_kg, round(avg(avg_e2e_latency_ms), 1) AS E2E_ms FROM traffic_db.experiment_summaries GROUP BY scenario_id, control_mode ORDER BY scenario_id, control_mode"
+        }
+      ]
+    }
+  ]
+}
