@@ -74,6 +74,36 @@ services:
     networks:
       - traffic-net
 
+  spark-streaming:
+    build:
+      context: ./services/spark-streaming
+    container_name: traffic-spark-streaming
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      clickhouse:
+        condition: service_healthy
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 2048m
+    networks:
+      - traffic-net
+
+  clickhouse-sink:
+    build:
+      context: ./services/clickhouse-sink
+    container_name: traffic-clickhouse-sink
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      clickhouse:
+        condition: service_healthy
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 384m
+    networks:
+      - traffic-net
+
 volumes:
   clickhouse-data:
 
