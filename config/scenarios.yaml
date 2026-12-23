@@ -1,0 +1,33 @@
+seeds: [42, 101, 2026]
+sim_duration_sec: 900
+
+vehicle:            # typical city car, 50 km/h limit
+  accel: 2.6
+  decel: 4.5
+  length: 5.0
+  maxSpeed: 13.9
+
+# vph = vehicles per hour in S1_normal
+flows:
+  main_east:    {from: "83240265#0",    to: "206145892#3",  vph: 260}
+  main_d100:    {from: "83240265#0",    to: "83240282#1",   vph: 140}
+  main_north:   {from: "83240265#0",    to: "206422734#12", vph: 60}
+  main_west:    {from: "206145890#3",   to: "206422841#1",  vph: 240}
+  kose_west:    {from: "-206422811#5",  to: "206422841#1",  vph: 260}
+  bagdat_west:  {from: "-206422741#11", to: "206422841#1",  vph: 180}
+  bagdat_d100:  {from: "-206422741#11", to: "83240282#1",   vph: 140}
+  bagdat_east:  {from: "-206422741#11", to: "206145892#3",  vph: 60}
+  menderes:     {from: "1154015687#0",  to: "206422841#1",  vph: 120}
+  south_k3:     {from: "1347765106#0",  to: "1154015686#5", vph: 120}
+
+scenarios:
+  S1_normal: {}
+  S2_surge:            # rush hour from K1 to K3
+    begin: 180
+    end: 720
+    multiply: {main_east: 2.6, main_d100: 1.5}
+  S3_disruption:       # side street inflow + broken car blocks one lane
+    begin: 200
+    end: 750
+    multiply: {bagdat_west: 3.2, bagdat_d100: 3.2}
+    blocked_lane: {lane: "-206422741#5_1", position: 20}

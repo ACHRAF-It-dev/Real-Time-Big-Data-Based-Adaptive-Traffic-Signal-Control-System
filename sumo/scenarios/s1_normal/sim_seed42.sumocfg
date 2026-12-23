@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <input>
+    <net-file value="../../network/izmit_corridor.net.xml" />
+    <route-files value="routes_seed42.rou.xml" />
+    <additional-files value="../../network/tls_plans.add.xml" />
+  </input>
+</configuration>
