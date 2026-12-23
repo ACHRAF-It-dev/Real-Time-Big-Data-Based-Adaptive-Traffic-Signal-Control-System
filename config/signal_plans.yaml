@@ -1,0 +1,9 @@
+min_green_sec: 5
+plans:
+  # cycle_sec: full cycle, main_share: part of green time given to the main road
+  plan_fixed:     {cycle_sec: 90, main_share: 0.50}
+  plan_low:       {cycle_sec: 60, main_share: 0.50}
+  plan_medium:    {cycle_sec: 75, main_share: 0.58}
+  plan_high_main: {cycle_sec: 95, main_share: 0.68}
+  plan_high_side: {cycle_sec: 90, main_share: 0.35}
+  plan_gating:    {cycle_sec: 70, main_share: 0.30}

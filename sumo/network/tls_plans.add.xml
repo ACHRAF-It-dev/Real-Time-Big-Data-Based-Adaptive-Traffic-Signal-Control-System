@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <tlLogic id="cluster_10760116872_9583788725_9583788742_9583788747_#2more" type="static" programID="plan_fixed" offset="0">
+    <phase duration="39" state="rrrrGGGggrrrrrGGGgg" />
+    <phase duration="4" state="rrrryyyyyrrrrryyyyy" />
+    <phase duration="33" state="GGrrrrrrrGGGrrrrrrr" />
+    <phase duration="4" state="yyrrrrrrryyyrrrrrrr" />
+    <phase duration="6" state="rrGGrrrrrrrrGGrrrrr" />
+    <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_10760116872_9583788725_9583788742_9583788747_#2more" type="static" programID="plan_low" offset="0">
+    <phase duration="24" state="rrrrGGGggrrrrrGGGgg" />
+    <phase duration="4" state="rrrryyyyyrrrrryyyyy" />
+    <phase duration="19" state="GGrrrrrrrGGGrrrrrrr" />
+    <phase duration="4" state="yyrrrrrrryyyrrrrrrr" />
+    <phase duration="5" state="rrGGrrrrrrrrGGrrrrr" />
+    <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_10760116872_9583788725_9583788742_9583788747_#2more" type="static" programID="plan_medium" offset="0">
+    <phase duration="37" state="rrrrGGGggrrrrrGGGgg" />
+    <phase duration="4" state="rrrryyyyyrrrrryyyyy" />
+    <phase duration="21" state="GGrrrrrrrGGGrrrrrrr" />
+    <phase duration="4" state="yyrrrrrrryyyrrrrrrr" />
+    <phase duration="5" state="rrGGrrrrrrrrGGrrrrr" />
+    <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_10760116872_9583788725_9583788742_9583788747_#2more" type="static" programID="plan_high_main" offset="0">
+    <phase duration="56" state="rrrrGGGggrrrrrGGGgg" />
+    <phase duration="4" state="rrrryyyyyrrrrryyyyy" />
+    <phase duration="22" state="GGrrrrrrrGGGrrrrrrr" />
+    <phase duration="4" state="yyrrrrrrryyyrrrrrrr" />
+    <phase duration="5" state="rrGGrrrrrrrrGGrrrrr" />
+    <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_10760116872_9583788725_9583788742_9583788747_#2more" type="static" programID="plan_high_side" offset="0">
+    <phase duration="27" state="rrrrGGGggrrrrrGGGgg" />
+    <phase duration="4" state="rrrryyyyyrrrrryyyyy" />
+    <phase duration="44" state="GGrrrrrrrGGGrrrrrrr" />
+    <phase duration="4" state="yyrrrrrrryyyrrrrrrr" />
+    <phase duration="7" state="rrGGrrrrrrrrGGrrrrr" />
+    <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_10760116872_9583788725_9583788742_9583788747_#2more" type="static" programID="plan_gating" offset="0">
+    <phase duration="17" state="rrrrGGGggrrrrrGGGgg" />
+    <phase duration="4" state="rrrryyyyyrrrrryyyyy" />
+    <phase duration="35" state="GGrrrrrrrGGGrrrrrrr" />
+    <phase duration="4" state="yyrrrrrrryyyrrrrrrr" />
+    <phase duration="6" state="rrGGrrrrrrrrGGrrrrr" />
+    <phase duration="4" state="rryyrrrrrrrryyrrrrr" />
+  </tlLogic>
+  <tlLogic id="K2" type="static" programID="plan_fixed" offset="0">
+    <phase duration="29" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
+    <phase duration="4" state="rrrrrrryyyrrrrrrrrrrryyyyyyr" />
+    <phase duration="6" state="rrrrrrrrrrGGGGrrrrrrrrrrrrrG" />
+    <phase duration="4" state="rrrrrrrrrryyyyrrrrrrrrrrrrry" />
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+    <phase duration="30" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
+    <phase duration="4" state="yyyyrrrrrrrrrryyyrrrrrrrrrrr" />
+    <phase duration="6" state="rrrrGGGrrrrrrrrrrGGGGrrrrrrr" />
+    <phase duration="4" state="rrrryyyrrrrrrrrrryyyyrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="K2" type="static" programID="plan_low" offset="0">
+    <phase duration="16" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
+    <phase duration="4" state="rrrrrrryyyrrrrrrrrrrryyyyyyr" />
+    <phase duration="5" state="rrrrrrrrrrGGGGrrrrrrrrrrrrrG" />
+    <phase duration="4" state="rrrrrrrrrryyyyrrrrrrrrrrrrry" />
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+    <phase duration="15" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
+    <phase duration="4" state="yyyyrrrrrrrrrryyyrrrrrrrrrrr" />
+    <phase duration="5" state="rrrrGGGrrrrrrrrrrGGGGrrrrrrr" />
+    <phase duration="4" state="rrrryyyrrrrrrrrrryyyyrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="K2" type="static" programID="plan_medium" offset="0">
+    <phase duration="19" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
+    <phase duration="4" state="rrrrrrryyyrrrrrrrrrrryyyyyyr" />
+    <phase duration="5" state="rrrrrrrrrrGGGGrrrrrrrrrrrrrG" />
+    <phase duration="4" state="rrrrrrrrrryyyyrrrrrrrrrrrrry" />
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+    <phase duration="27" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
+    <phase duration="4" state="yyyyrrrrrrrrrryyyrrrrrrrrrrr" />
+    <phase duration="5" state="rrrrGGGrrrrrrrrrrGGGGrrrrrrr" />
+    <phase duration="4" state="rrrryyyrrrrrrrrrryyyyrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="K2" type="static" programID="plan_high_main" offset="0">
+    <phase duration="19" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
+    <phase duration="4" state="rrrrrrryyyrrrrrrrrrrryyyyyyr" />
+    <phase duration="5" state="rrrrrrrrrrGGGGrrrrrrrrrrrrrG" />
+    <phase duration="4" state="rrrrrrrrrryyyyrrrrrrrrrrrrry" />
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+    <phase duration="43" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
+    <phase duration="4" state="yyyyrrrrrrrrrryyyrrrrrrrrrrr" />
+    <phase duration="9" state="rrrrGGGrrrrrrrrrrGGGGrrrrrrr" />
+    <phase duration="4" state="rrrryyyrrrrrrrrrryyyyrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="K2" type="static" programID="plan_high_side" offset="0">
+    <phase duration="38" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
+    <phase duration="4" state="rrrrrrryyyrrrrrrrrrrryyyyyyr" />
+    <phase duration="8" state="rrrrrrrrrrGGGGrrrrrrrrrrrrrG" />
+    <phase duration="4" state="rrrrrrrrrryyyyrrrrrrrrrrrrry" />
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+    <phase duration="20" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
+    <phase duration="4" state="yyyyrrrrrrrrrryyyrrrrrrrrrrr" />
+    <phase duration="5" state="rrrrGGGrrrrrrrrrrGGGGrrrrrrr" />
+    <phase duration="4" state="rrrryyyrrrrrrrrrryyyyrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="K2" type="static" programID="plan_gating" offset="0">
+    <phase duration="30" state="rrrrrrrGGGrrrrrrrrrrrGGGGggr" />
+    <phase duration="4" state="rrrrrrryyyrrrrrrrrrrryyyyyyr" />
+    <phase duration="6" state="rrrrrrrrrrGGGGrrrrrrrrrrrrrG" />
+    <phase duration="4" state="rrrrrrrrrryyyyrrrrrrrrrrrrry" />
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+    <phase duration="10" state="GGGGrrrrrrrrrrGGGrrrrrrrrrrr" />
+    <phase duration="4" state="yyyyrrrrrrrrrryyyrrrrrrrrrrr" />
+    <phase duration="5" state="rrrrGGGrrrrrrrrrrGGGGrrrrrrr" />
+    <phase duration="4" state="rrrryyyrrrrrrrrrryyyyrrrrrrr" />
+    <phase duration="2" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_fixed" offset="0">
+    <phase duration="41" state="rrrGGgrrrGgg" />
+    <phase duration="4" state="rrryyyrrryyy" />
+    <phase duration="41" state="GggrrrGGgrrr" />
+    <phase duration="4" state="yyyrrryyyrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_low" offset="0">
+    <phase duration="26" state="rrrGGgrrrGgg" />
+    <phase duration="4" state="rrryyyrrryyy" />
+    <phase duration="26" state="GggrrrGGgrrr" />
+    <phase duration="4" state="yyyrrryyyrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_medium" offset="0">
+    <phase duration="39" state="rrrGGgrrrGgg" />
+    <phase duration="4" state="rrryyyrrryyy" />
+    <phase duration="28" state="GggrrrGGgrrr" />
+    <phase duration="4" state="yyyrrryyyrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_high_main" offset="0">
+    <phase duration="59" state="rrrGGgrrrGgg" />
+    <phase duration="4" state="rrryyyrrryyy" />
+    <phase duration="28" state="GggrrrGGgrrr" />
+    <phase duration="4" state="yyyrrryyyrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_high_side" offset="0">
+    <phase duration="29" state="rrrGGgrrrGgg" />
+    <phase duration="4" state="rrryyyrrryyy" />
+    <phase duration="53" state="GggrrrGGgrrr" />
+    <phase duration="4" state="yyyrrryyyrrr" />
+  </tlLogic>
+  <tlLogic id="cluster_1823532830_2161447845_2161447854_2371857691_#6more" type="static" programID="plan_gating" offset="0">
+    <phase duration="19" state="rrrGGgrrrGgg" />
+    <phase duration="4" state="rrryyyrrryyy" />
+    <phase duration="43" state="GggrrrGGgrrr" />
+    <phase duration="4" state="yyyrrryyyrrr" />
+  </tlLogic>
+</additional>
