@@ -1,0 +1,2 @@
+clickhouse-connect>=0.7.16,<0.9
+kafka-python-ng>=2.2.2,<3.0
