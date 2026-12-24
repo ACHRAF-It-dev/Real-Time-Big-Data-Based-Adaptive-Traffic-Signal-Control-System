@@ -1,0 +1,6 @@
+.git
+.env
+**/__pycache__
+sumo/outputs
+sumo/network/*.osm
+docs

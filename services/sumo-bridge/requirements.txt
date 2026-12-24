@@ -1,0 +1,7 @@
+# SUMO version must match the one that built the network
+eclipse-sumo==1.29.0
+sumo-data==1.29.0
+traci==1.29.0
+sumolib==1.29.0
+kafka-python==2.3.3
+PyYAML>=6.0,<7.0
