@@ -120,6 +120,10 @@ def main():
             print(f"  {'done' if (s, mode, str(seed)) in done else '-':<5} {s} seed={seed} {mode}")
         return
 
+    # the runner starts its own copies, two decision services would share the messages
+    subprocess.run(["docker", "compose", "stop", "decision-service", "sumo-bridge"],
+                   cwd=ROOT, check=True, capture_output=True)
+
     logs = ROOT / "sumo/outputs"
     logs.mkdir(parents=True, exist_ok=True)
     failed = 0

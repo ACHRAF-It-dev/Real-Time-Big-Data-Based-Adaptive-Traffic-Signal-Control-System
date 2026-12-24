@@ -85,6 +85,12 @@ services:
         condition: service_healthy
     env_file: .env
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "test -e /tmp/spark-checkpoint/sources/0/0"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      start_period: 30s
     mem_limit: 2048m
     networks:
       - traffic-net
@@ -101,6 +107,38 @@ services:
     env_file: .env
     restart: unless-stopped
     mem_limit: 384m
+    networks:
+      - traffic-net
+
+  decision-service:
+    build:
+      context: .
+      dockerfile: services/decision-service/Dockerfile
+    container_name: traffic-decision-service
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 128m
+    networks:
+      - traffic-net
+
+  sumo-bridge:
+    build:
+      context: .
+      dockerfile: services/sumo-bridge/Dockerfile
+    container_name: traffic-sumo-bridge
+    depends_on:
+      spark-streaming:
+        condition: service_healthy
+      decision-service:
+        condition: service_started
+      clickhouse-sink:
+        condition: service_started
+    env_file: .env
+    restart: "no"
+    mem_limit: 512m
     networks:
       - traffic-net
 
