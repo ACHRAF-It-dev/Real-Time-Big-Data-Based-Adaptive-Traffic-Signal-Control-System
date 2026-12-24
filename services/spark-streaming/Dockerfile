@@ -25,4 +25,4 @@ RUN chown spark:spark /opt/app/streaming_job.py
 
 USER spark
 
-ENTRYPOINT ["bash", "-c", "rm -rf /tmp/spark-checkpoint/* && /opt/spark/bin/spark-submit --master local[2] --driver-memory 1g /opt/app/streaming_job.py"]
+ENTRYPOINT ["bash", "-c", "rm -rf /tmp/spark-checkpoint && mkdir -p /tmp/spark-checkpoint && /opt/spark/bin/spark-submit --master local[2] --driver-memory 1g /opt/app/streaming_job.py"]
