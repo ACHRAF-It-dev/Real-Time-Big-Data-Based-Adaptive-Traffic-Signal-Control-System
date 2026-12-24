@@ -9,7 +9,11 @@ WORKDIR /app
 ENV PROJECT_ROOT=/app
 
 COPY services/sumo-bridge/requirements.txt .
-RUN pip install --no-cache-dir --timeout 120 --retries 10 -r requirements.txt
+# New pip can resume a broken download
+RUN pip install --no-cache-dir --timeout 60 --retries 10 pip==25.3
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --timeout 60 --retries 10 \
+    --resume-retries 100 -r requirements.txt
 
 COPY config ./config
 COPY sumo ./sumo
